@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>تعمیرگاه فوق تخصصی صداقت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8fafc;color:#151515;font-family:Tahoma,Arial,sans-serif}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:18px 14px 94px}
+.top{height:62px;display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:23px;margin:0;font-weight:900;line-height:1.25;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.top h1 .brand-name{font-size:18px;margin-top:2px;font-weight:900;letter-spacing:.2px}
+.icon-btn{width:44px;height:44px;border:0;background:transparent;font-size:30px}
+.page-title{text-align:center;font-size:24px;font-weight:900;margin:16px 0 18px}
+.panel{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px #00000008}
+.section-title{background:#eef8fd;border-radius:14px;padding:11px;text-align:center;font-size:18px;font-weight:900;margin:4px 0 14px}
+.search-panel{padding:0;overflow:hidden}
+.search-row{display:grid;grid-template-columns:1fr 78px;min-height:82px}
+.search-row+.search-row{border-top:1px solid #e5e7eb}
+.label{display:flex;align-items:center;justify-content:center;border-left:1px solid #e5e7eb;color:#858792;font-weight:900}
+.plate{display:grid;grid-template-columns:1fr .7fr 1.1fr .8fr;gap:5px;align-items:center;padding:12px;direction:ltr}
+.plate input,.plate select{height:52px;width:100%;border:1px solid #e5e7eb;border-radius:10px;text-align:center;font-size:18px;font-weight:800;background:#fff;outline:0}
+.mobile{height:82px;width:100%;border:0;outline:0;text-align:center;font-size:21px}
+.primary{border:0;background:#149fe8;color:#fff;border-radius:15px;min-height:54px;width:100%;font-size:18px;font-weight:900;box-shadow:0 3px 8px #149fe830}
+.secondary{border:1px solid #149fe8;background:#fff;color:#149fe8;border-radius:15px;min-height:52px;width:100%;font-size:17px;font-weight:900}
+.danger{border:1px solid #ef4444;background:#fff;color:#ef4444;border-radius:12px;padding:10px 14px;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:20px;min-height:130px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;box-shadow:0 1px 5px #00000008}
+.card .bigicon{font-size:34px}.card h3{margin:8px 0 4px;font-size:18px}.muted{color:#999}
+.stat{font-size:28px;font-weight:900}
+.income{display:flex;align-items:center;justify-content:space-between}
+.income b{font-size:25px;color:#159447}
+.bottom{position:fixed;z-index:20;bottom:0;left:0;right:0;height:78px;background:#fff;border-top:1px solid #e5e7eb;display:flex;justify-content:space-around;align-items:center}
+.nav{border:0;background:none;color:#999;font-size:13px;font-weight:800;min-width:72px}
+.nav .nicon{display:block;font-size:27px;margin-bottom:2px}.nav.active{color:#149fe8}
+.form{display:grid;gap:12px}
+.form input,.form textarea,.form select{width:100%;height:54px;border:1px solid #ddd;border-radius:13px;padding:0 14px;font-size:17px;outline:0;background:#fff}
+.form textarea{height:110px;padding-top:13px;resize:vertical}
+.form label{font-weight:800;margin-top:5px}
+.segment{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #ddd;border-radius:14px;overflow:hidden}
+.segment button{border:0;background:#fff;padding:14px;font-weight:900;font-size:16px;border-left:1px solid #ddd}.segment button:last-child{border-left:0}.segment .sel{background:#eef8fd;color:#149fe8}
+.item{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:14px;margin-bottom:10px}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item h3{margin:0;font-size:18px}.item p{margin:7px 0;color:#666}
+.item-actions{display:flex;gap:8px;margin-top:10px}.item-actions button{flex:1}
+.edit{border:1px solid #149fe8;background:#fff;color:#149fe8;border-radius:11px;padding:9px;font-weight:800}
+.empty{text-align:center;color:#999;padding:30px}
+.toast{position:fixed;z-index:30;bottom:92px;left:18px;right:18px;background:#222;color:#fff;border-radius:12px;padding:13px;text-align:center;display:none}
+.hidden{display:none!important}
+@media(max-width:600px){
+ .app{padding:12px 12px 92px}.top h1{font-size:22px}.top h1 .brand-name{font-size:18px}.page-title{font-size:23px}
+ .search-row{grid-template-columns:78px 1fr}.plate{padding:10px 8px}.plate input,.plate select{height:48px;font-size:16px}
+ .grid2{gap:10px}.card{min-height:120px;padding:13px}.card h3{font-size:17px}.stat{font-size:24px}
+}
+
+.service-card .service-title{margin:0 0 10px;color:#149fe8;font-size:19px;font-weight:900}.service-card .customer-line,.service-card .plate-line{font-size:18px;font-weight:900;color:#222;margin:6px 0}.service-card .label{font-weight:900;color:#555}.service-card .customer-line strong,.service-card .plate-line strong{font-weight:1000}
+</style>
+<style id="fixed-search-css">
+.fixed-search{padding:0!important;overflow:hidden!important}
+.fixed-search .search-row{grid-template-columns:1fr 78px;min-height:78px}
+.fixed-search .plate-small{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 8px;direction:ltr;
+}
+.fixed-search .plate-box{
+  height:48px!important;width:52px!important;min-width:0!important;
+  border:1px solid #e1e1e1!important;border-radius:9px!important;
+  background:#fff!important;text-align:center!important;
+  font-size:18px!important;font-weight:800!important;
+  color:#222!important;outline:none!important;padding:0!important;
+}
+.fixed-search .plate-box.box3{width:64px!important}
+.fixed-search .plate-box.box2{width:50px!important}
+.fixed-search select.plate-box{appearance:auto}
+.fixed-search .iran-box{
+  width:52px;height:48px;border:1px solid #e1e1e1;border-radius:9px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#858792;font-size:12px;font-weight:800;direction:rtl;flex:0 0 auto;
+}
+.fixed-search .iran-box span{color:#cfcfcf;font-size:11px}
+.fixed-search .mobile-small-cell{padding:12px}
+.fixed-search .mobile-small{
+  display:block;width:100%;height:50px;border:1px solid #e1e1e1!important;
+  border-radius:9px!important;background:#fff;text-align:center;
+  font-size:18px;font-weight:700;color:#222;outline:none;
+}
+.fixed-search input::placeholder{color:#c8c8c8}
+@media(max-width:430px){
+ .fixed-search .search-row{grid-template-columns:1fr 70px}
+ .fixed-search .plate-small{gap:3px;padding:10px 5px}
+ .fixed-search .plate-box{width:43px!important;height:45px!important;font-size:17px!important}
+ .fixed-search .plate-box.box3{width:55px!important}
+ .fixed-search .plate-box.box2{width:43px!important}
+ .fixed-search .iran-box{width:45px;height:45px;font-size:11px}
+ .fixed-search .mobile-small{height:47px;font-size:17px}
+}
+</style>
+<style id="service-display-fix-v2">
+.service-card .service-title{color:#111!important;font-weight:900}
+ .service-card .customer-line,.service-card .plate-line{color:#0757c9!important;font-weight:900}
+.plate-display{display:inline-flex;direction:ltr;align-items:center;gap:4px;vertical-align:middle}
+.plate-display .pb{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 5px;border:1px solid #cfd8e3;border-radius:6px;background:#fff;font-weight:900;color:#0757c9;line-height:1}
+.plate-display .pb.b2{min-width:34px}.plate-display .pb.b3{min-width:46px}.plate-display .p3iran{position:relative;flex-direction:column;line-height:1}.plate-display .p3iran .p3num{font-weight:900;font-size:16px}.plate-display .p3iran .iran-faint{font-size:7px;color:#c8c8c8;font-weight:700;margin-top:2px}
+@media(max-width:430px){.plate-display{gap:2px}.plate-display .pb{height:26px;min-width:30px;padding:0 3px;font-size:15px}.plate-display .pb.b3{min-width:42px}.plate-display .p3iran .p3num{font-size:14px}.plate-display .p3iran .iran-faint{font-size:6px}.service-card .delete-x{width:36px!important;height:36px!important;min-height:36px!important;font-size:25px!important;line-height:32px!important;flex-basis:36px!important}}
+.service-card .customer-line strong,.service-card .plate-line strong{color:#0757c9!important;font-weight:900;font-size:18px}
+.service-card .delete-x{width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;border:2px solid #e11d48!important;background:#fff!important;color:#e11d48!important;font-size:27px!important;line-height:34px!important;font-weight:900!important;border-radius:8px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important}
+</style>
+
+  <meta name="theme-color" content="#e11d48">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="صداقت">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="icon-btn" onclick="go('home')">⌂</button>
+    <h1 style="display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;"><span style="font-size:25px;font-weight:900;color:#e11d48;display:block;">تعمیرگاه فوق تخصصی</span><span style="font-size:36px;font-weight:900;color:#e11d48;display:block;">صداقت</span></h1>
+    <button class="icon-btn" onclick="go('customers')">⌕</button>
+  </div>
+
+  <main id="home" class="page">
+    <div class="panel search-panel fixed-search">
+      <div class="search-row">
+        <div class="plate-small">
+          <input id="sp1" class="plate-box box2" maxlength="2" inputmode="numeric" placeholder="ــ">
+          <select id="sl" class="plate-box"><option value="">ــ</option><option>الف</option><option>ب</option><option>پ</option><option>ت</option><option>ج</option><option>د</option><option>ر</option><option>س</option><option>ش</option><option>ص</option><option>ط</option><option>ع</option><option>ف</option><option>ق</option><option>ک</option><option>گ</option><option>ل</option><option>م</option><option>ن</option><option>و</option><option>ه</option><option>ی</option></select>
+          <input id="sp2" class="plate-box box3" maxlength="3" inputmode="numeric" placeholder="ـــ">
+          <input id="sp3" class="plate-box box2" maxlength="2" inputmode="numeric" placeholder="ــ">
+          <div class="iran-box">ایران<span>ــ</span></div>
+        </div>
+        <div class="label">پلاک</div>
+      </div>
+      <div class="search-row">
+        <div class="mobile-small-cell" style="display:flex;align-items:center;gap:8px;">
+          <button type="button" onclick="searchCustomer()" aria-label="جستجو" title="جستجو" style="width:42px;height:42px;min-height:42px;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:23px;display:flex;align-items:center;justify-content:center;flex:0 0 42px;cursor:pointer;">🔍</button>
+          <input id="smobile" class="mobile-small" inputmode="tel" maxlength="11" placeholder="مثال: ۰۹۱۲۳۳۴۵۶۷۸۹">
+        </div>
+        <div class="label">موبایل</div>
+      </div>
+    </div>
+    <div id="homeResult"></div>
+
+    <div class="grid2" style="margin-top:14px">
+      <button class="card" onclick="go('customers')"><span class="bigicon">♧</span><div><h3>کل مشتری ها</h3><span class="muted">مشاهده همه مشتری ها</span></div><b class="stat" id="homeCustomers">۰</b></button>
+      <button class="card" onclick="go('services')"><span class="bigicon">▣</span><div><h3>کل سرویس ها</h3><span class="muted">مشاهده همه سرویس ها</span></div><b class="stat" id="homeServices">۰</b></button>
+      <button class="card" onclick="go('newCustomer')"><span class="bigicon">♙</span><div><h3>مشتری جدید</h3><span class="muted">ثبت مشتری</span></div></button>
+      <button class="card" onclick="go('newService')"><span class="bigicon">🔧</span><div><h3>ثبت سرویس</h3><span class="muted">برای مشتری</span></div></button>
+    </div>
+    <div class="panel income"><span>درآمد ثبت شده</span><b id="homeIncome">۰ تومان</b></div>
+  </main>
+
+  <main id="customers" class="page hidden">
+    <div class="page-title">مشتریان</div>
+    <div class="panel">
+      <button class="primary" onclick="go('newCustomer')">＋ ثبت مشتری جدید</button>
+    </div>
+    <div id="customerList"></div>
+  </main>
+
+  <main id="customerDetail" class="page hidden">
+    <div class="page-title">مشخصات مشتری</div>
+    <div id="customerDetailBox"></div>
+  </main>
+
+  <main id="newCustomer" class="page hidden">
+    <div class="page-title" id="customerFormTitle">ثبت مشتری</div>
+    <div class="panel">
+      <div class="form">
+        <input id="cfamily" placeholder="نام خانوادگی">
+        <input id="cmobile" inputmode="tel" placeholder="شماره موبایل">
+      </div>
+      <div class="section-title">اطلاعات خودروی مشتری</div>
+      <div class="form">
+        <input id="ccar" placeholder="نام نوع خودرو">
+        <label>پلاک خودرو</label>
+        <div class="plate">
+          <input id="cp1" maxlength="2" inputmode="numeric" placeholder="--">
+          <select id="cl"><option value="">--</option><option>ب</option><option>ج</option><option>د</option><option>س</option><option>ص</option><option>ط</option><option>ع</option><option>ف</option><option>ق</option><option>ل</option><option>م</option><option>ن</option><option>و</option><option>ه</option><option>ی</option></select>
+          <input id="cp2" maxlength="3" inputmode="numeric" placeholder="---">
+          <input id="cp3" maxlength="2" inputmode="numeric" placeholder="--">
+        </div>
+        <button class="primary" onclick="saveCustomer()">ثبت اطلاعات</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="services" class="page hidden">
+    <div class="page-title">سرویس ها</div>
+    <div class="panel">
+      <button class="primary" onclick="go('newService')">🔧 ثبت سرویس جدید</button>
+    </div>
+    <div id="serviceList"></div>
+  </main>
+
+  <main id="newService" class="page hidden">
+    <div class="page-title">ثبت سرویس</div>
+    <div class="panel">
+      <button id="serviceCustomerBtn" class="secondary" onclick="chooseCustomer()">♙ انتخاب مشتری</button>
+      <div id="selectedCustomer"></div>
+      <div class="form">
+        <label>تاریخ سرویس</label><input id="sdate" type="text" readonly>
+        <input id="skm1" inputmode="numeric" placeholder="* کیلومتر فعلی">
+        <input id="skm2" inputmode="numeric" placeholder="* کیلومتر بعدی">
+        <input id="soil" placeholder="نام روغن (اختیاری)">
+        <input id="samount" inputmode="numeric" placeholder="قیمت سرویس های انجام شده (تومان)">
+        <textarea id="snotes" placeholder="توضیحات (اختیاری)"></textarea>
+        <div class="section-title">سرویس های انجام شده</div>
+        <button class="secondary" onclick="chooseService()">🔧 انتخاب سرویس ها</button>
+        <div id="chosenServices" class="muted" style="padding:10px">سرویسی انتخاب نشده</div>
+        <button class="primary" onclick="saveService()">ثبت سرویس</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="chooseCustomer" class="page hidden">
+    <div class="page-title">انتخاب مشتری</div>
+    <div class="panel">
+      <input id="customerFilter" class="mobile" style="height:54px;border:1px solid #ddd;border-radius:12px" placeholder="جستجو با نام، موبایل یا پلاک" oninput="renderCustomerChooser()">
+    </div>
+    <div id="customerChooser"></div>
+  </main>
+
+  <main id="chooseService" class="page hidden">
+    <div class="page-title">انتخاب سرویس ها</div>
+    <div class="panel" id="serviceChoices"></div>
+    <button class="primary" onclick="applyServices()">تأیید سرویس ها</button>
+  </main>
+</div>
+
+<nav class="bottom">
+  <button class="nav active" data-page="home" onclick="go('home')"><span class="nicon">⌂</span>خانه</button>
+  <button class="nav" data-page="customers" onclick="go('customers')"><span class="nicon">♧</span>مشتریان</button>
+  <button class="nav" data-page="services" onclick="go('services')"><span class="nicon">◉</span>سرویس ها</button>
+  <button class="nav" data-page="newService" onclick="go('newService')"><span class="nicon">🔧</span>ثبت سرویس</button>
+  <button class="nav" type="button" onclick="openBackup()"><span class="nicon">💾</span>پشتیبان</button>
+</nav>
+<div id="toast" class="toast"></div>
+
+<script>
+const CKEY='sedaghat_customers_v2', SKEY='sedaghat_services_v2';
+let editCustomerId=null, selectedCustomerId=null, editServiceId=null, chosenServiceNames=[];
+const customers=()=>JSON.parse(localStorage.getItem(CKEY)||'[]');
+const services=()=>JSON.parse(localStorage.getItem(SKEY)||'[]');
+const saveC=a=>localStorage.setItem(CKEY,JSON.stringify(a));
+const saveS=a=>localStorage.setItem(SKEY,JSON.stringify(a));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const norm=v=>String(v||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\s/g,'').trim();
+const makePlate=(a,b,c,d)=>[norm(a),b||'',norm(c),norm(d)].filter(Boolean).join('');
+const today=()=>new Date().toLocaleDateString('fa-IR');
+
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+function go(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id||(id==='customerDetail'&&x.dataset.page==='customers')||(id==='newCustomer'&&x.dataset.page==='customers')||(id==='chooseCustomer'&&x.dataset.page==='newService')||(id==='chooseService'&&x.dataset.page==='newService')));
+ if(id==='home') updateHome();
+ if(id==='customers') renderCustomers();
+ if(id==='services') renderServices();
+ if(id==='chooseCustomer') renderCustomerChooser();
+ if(id==='newService' && !document.getElementById('sdate').value) document.getElementById('sdate').value=today();
+ scrollTo(0,0);
+}
+function updateHome(){
+ document.getElementById('homeCustomers').textContent=fa(customers().length);
+ document.getElementById('homeServices').textContent=fa(services().length);
+ const sum=services().reduce((a,s)=>a+Number(s.amount||0),0);
+ document.getElementById('homeIncome').textContent=fa(sum.toLocaleString())+' تومان';
+}
+function searchCustomer(){
+ const mobile=norm(smobile.value), pl=makePlate(sp1.value,sl.value,sp2.value,sp3.value);
+ const found=customers().find(c=>(mobile&&norm(c.mobile)===mobile)||(pl&&c.plate===pl));
+ if(!found){homeResult.innerHTML='<div class="panel"><div class="empty">مشتری پیدا نشد.</div><button class="primary" onclick="go(\'newCustomer\')">＋ ثبت مشتری جدید</button></div>';return}
+ showCustomer(found);
+}
+
+function autoSearchCustomer(){
+ const mobile=norm(smobile.value);
+ const plateText=norm(sp1.value)+norm(sp2.value)+norm(sp3.value);
+ const plateReady=norm(sp1.value).length===2 && !!sl.value && norm(sp2.value).length===3 && norm(sp3.value).length===2;
+ const mobileReady=mobile.length===11;
+ if(mobileReady || plateReady){ searchCustomer(); return; }
+ // جستجوی خودکار با چند رقم: از 3 رقم به بالا، بدون نیاز به زدن دکمه جستجو.
+ const digits=(mobile+plateText).replace(/\D/g,'');
+ if(digits.length<3){ return; }
+ const matches=customers().filter(c=>{
+   const cm=norm(c.mobile||'').replace(/\D/g,'');
+   const cp=norm(c.plate||'').replace(/\D/g,'');
+   return (cm.includes(digits) || cp.includes(digits));
+ });
+ if(matches.length===1){ showCustomer(matches[0]); }
+ else if(matches.length>1){
+   homeResult.innerHTML='<div class="panel"><div class="muted" style="font-weight:900;margin-bottom:8px">نتایج پیدا شده: '+fa(matches.length)+'</div>'+matches.map(c=>`<div class="item" style="margin-bottom:8px"><div class="item-head"><h3>${c.family}</h3></div><p>📱 ${displayMobile(c.mobile)}</p><p>🔢 پلاک: ${formatCustomerPlate(c)}</p><button class="secondary" onclick="showCustomer(customers().find(x=>x.id===${c.id}))">انتخاب مشتری</button></div>`).join('')+'</div>';
+ }
+}
+
+// جستجوی خودکار فقط وقتی ورودی کامل شد؛ دکمه جستجو همچنان فعال است.
+['smobile','sp1','sl','sp2','sp3'].forEach(id=>{
+ const el=document.getElementById(id);
+ if(el) el.addEventListener('input',autoSearchCustomer);
+ if(el && el.tagName==='SELECT') el.addEventListener('change',autoSearchCustomer);
+});
+function showCustomer(c){
+ const ss=services().filter(s=>s.customerId===c.id);
+ homeResult.innerHTML=`<div class="panel"><div class="item-head"><h3>${c.family}</h3><button class="edit" onclick="editCustomer(${c.id})">✎ ویرایش</button></div><p>📱 ${displayMobile(c.mobile)}</p><p>🔢 پلاک: ${formatCustomerPlate(c)}</p><p>سوابق سرویس: ${fa(ss.length)}</p><div class="item-actions"><button class="primary" onclick="startServiceFor(${c.id})">🔧 ثبت سرویس</button><button class="secondary" onclick="viewCustomer(${c.id})">مشاهده پرونده</button></div></div>`;
+}
+function formatCustomerPlate(c){
+  // همان قالب استاندارد چهارقسمتی پلاک؛ عدد پایانی دوباره تکرار نمی‌شود.
+  return formatPlate(c);
+}
+function renderCustomers(){
+ // فقط ترتیب نمایش مشتری‌ها تغییر می‌کند؛ داده‌ها و ساختار ذخیره‌سازی دست‌نخورده می‌مانند.
+ const a=customers().slice().sort((x,y)=>Number(y.id||0)-Number(x.id||0));
+ customerList.innerHTML=a.length?a.map(c=>`<div class="item"><div class="item-head"><h3>${c.family}</h3><button class="edit" onclick="editCustomer(${c.id})">✎</button></div><p>📱 <strong>${displayMobile(c.mobile)}</strong></p><p>🔢 <strong>پلاک: ${formatCustomerPlate(c)}</strong></p><div class="item-actions"><button class="primary" onclick="viewCustomer(${c.id})">پرونده مشتری</button><button class="secondary" onclick="startServiceFor(${c.id})">ثبت سرویس</button></div></div>`).join(''):'<div class="panel empty">هنوز مشتری ثبت نشده است.</div>';
+}
+function viewCustomer(id){
+ const c=customers().find(x=>x.id===id); if(!c)return;
+ const ss=services().filter(s=>s.customerId===id).reverse();
+ customerDetailBox.innerHTML=`<div class="panel"><div class="item-head"><h3>${c.family}</h3><button class="edit" onclick="editCustomer(${id})">✎ ویرایش</button></div><p>📱 ${displayMobile(c.mobile)}</p><p>🔢 پلاک: ${formatCustomerPlate(c)}</p></div><div class="section-title">سوابق سرویس</div>${ss.length?ss.map(s=>serviceCard(s)).join(''):'<div class="panel empty">هنوز سرویس ثبت نشده است.</div>'}<button class="primary" onclick="startServiceFor(${id})">＋ ثبت سرویس جدید</button>`;
+ go('customerDetail');
+}
+function displayMobile(v){
+ const raw=String(v??'').replace(/\s/g,'').trim();
+ if(!raw) return '—';
+ const latin=raw.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+ return /^9\d{9}$/.test(latin)?'0'+latin:latin;
+}
+function formatPlate(c){
+ const p1=norm(c?.p1||'');
+ const letter=c?.letter||'';
+ const p2=norm(c?.p2||'');
+ const p3=norm(c?.p3||'');
+ if(!(p1||letter||p2||p3)) return '—';
+ return `<span class="plate-display"><span class="pb b2">${fa(p1||'—')}</span><span class="pb">${letter||'—'}</span><span class="pb b3">${fa(p2||'—')}</span><span class="pb b2 p3iran"><span class="p3num">${fa(p3||'—')}</span><span class="iran-faint">ایران</span></span></span>`;
+}
+function serviceCard(s){
+ const c=customers().find(x=>x.id===s.customerId);
+ const owner=c?(c.family||'—'):'—';
+ const car=c?.car||'—';
+ const plate=c?.plate||'—';
+ return `<div class="item service-card"><div class="item-head"><div><p class="customer-line">👤 مشتری: <strong>${owner}</strong></p><p class="plate-line">🔢 پلاک: <strong>${formatPlate(c)}</strong></p><h3 class="service-title">🔧 سرویس خودرو: ${s.desc||'سرویس'}</h3></div><button class="edit" onclick="editService(${s.id})">✎ ویرایش</button></div><p class="label">📅 تاریخ: ${s.date}</p><p class="label">کیلومتر: ${s.km1||'—'} → ${s.km2||'—'}</p><p class="label">قطعات/روغن: ${s.oil||'—'}</p><p class="label">مبلغ: ${fa(Number(s.amount||0).toLocaleString())} تومان</p>${s.notes?`<p>${s.notes}</p>`:''}<div class="item-actions"><button class="delete-x" aria-label="حذف سرویس" title="حذف" onclick="deleteService(${s.id})">×</button></div></div>`;
+}
+function resetCustomerForm(){['cfamily','cmobile','ccar','cp1','cp2','cp3'].forEach(id=>document.getElementById(id).value='');cl.value='';editCustomerId=null;customerFormTitle.textContent='ثبت مشتری'}
+function editCustomer(id){
+ const c=customers().find(x=>x.id===id);if(!c)return;
+ editCustomerId=id;customerFormTitle.textContent='ویرایش مشتری';
+ cfamily.value=c.family;cmobile.value=c.mobile;ccar.value=c.car||'';
+ cp1.value=c.p1||'';cp2.value=c.p2||'';cp3.value=c.p3||'';cl.value=c.letter||'';
+ go('newCustomer');
+}
+function saveCustomer(){
+ const mobile=norm(cmobile.value);
+ if(!cfamily.value.trim()||!mobile){toast('نام خانوادگی و موبایل الزامی است');return}
+ const a=customers(), duplicate=a.find(c=>norm(c.mobile)===mobile&&c.id!==editCustomerId);
+ if(duplicate){toast('این شماره موبایل قبلاً ثبت شده است');return}
+ const old=editCustomerId?a.find(c=>c.id===editCustomerId):null;
+ const c={id:editCustomerId||Date.now(),name:'',family:cfamily.value.trim(),mobile,car:ccar.value.trim(),p1:cp1.value.trim(),letter:cl.value,p2:cp2.value.trim(),p3:cp3.value.trim(),plate:makePlate(cp1.value,cl.value,cp2.value,cp3.value),fuel:old?.fuel||''};
+ if(editCustomerId){const i=a.findIndex(x=>x.id===editCustomerId);a[i]=c}else a.push(c);
+ saveC(a);toast(editCustomerId?'اطلاعات مشتری ویرایش شد':'مشتری ثبت شد');resetCustomerForm();go('customers');
+}
+function renderServices(){
+ const a=services().slice().reverse();
+ serviceList.innerHTML=a.length?a.map(s=>serviceCard(s)).join(''):'<div class="panel empty">هنوز سرویسی ثبت نشده است.</div>';
+}
+function startServiceFor(id){
+ selectedCustomerId=id; editServiceId=null; chosenServiceNames=[]; fillServiceForm();go('newService');
+}
+function fillServiceForm(){
+ const c=customers().find(x=>x.id===selectedCustomerId);
+ if(c)selectedCustomer.innerHTML=`<div class="panel"><b>${c.family}</b><p>📱 ${displayMobile(c.mobile)}</p><p>🔢 پلاک: ${formatCustomerPlate(c)}</p><button class="edit" onclick="chooseCustomer()">تغییر مشتری</button></div>`;
+ else selectedCustomer.innerHTML='';
+ sdate.value=today(); skm1.value='';skm2.value='';soil.value='';samount.value='';snotes.value='';chosenServices.innerHTML='سرویسی انتخاب نشده';
+}
+function chooseCustomer(){customerFilter.value='';go('chooseCustomer')}
+function renderCustomerChooser(){
+ const q=norm(customerFilter.value);
+ const a=customers().filter(c=>!q||`${c.name}${c.family}${c.mobile}${c.plate}`.includes(q));
+ customerChooser.innerHTML=a.length?a.map(c=>`<div class="item"><div class="item-head"><h3>${c.family}</h3><button class="edit" onclick="selectedCustomerId=${c.id};fillServiceForm();go('newService')">انتخاب</button></div><p>📱 ${displayMobile(c.mobile)}</p><p>🔢 پلاک: ${formatCustomerPlate(c)}</p></div>`).join(''):'<div class="panel empty">مشتری پیدا نشد.</div>';
+}
+const serviceOptions=['تعویض روغن','تعویض فیلتر روغن','تعویض فیلتر هوا','تعویض فیلتر کابین','لنت ترمز','دیاگ','بازدید ترمز','تنظیم موتور','تعویض شمع','سرویس کولر','شستشوی کامل مدار سوخت'];
+function chooseService(){
+ serviceChoices.innerHTML=serviceOptions.map(x=>`<label style="display:block;padding:12px;border-bottom:1px solid #eee"><input type="checkbox" value="${x}" ${chosenServiceNames.includes(x)?'checked':''}> ${x}</label>`).join('');
+ go('chooseService');
+}
+function applyServices(){chosenServiceNames=[...serviceChoices.querySelectorAll('input:checked')].map(x=>x.value);chosenServices.textContent=chosenServiceNames.length?chosenServiceNames.join('، '):'سرویسی انتخاب نشده';go('newService')}
+function saveService(){
+ if(!selectedCustomerId){toast('ابتدا مشتری را انتخاب کنید');return}
+ if(!skm1.value||!skm2.value){toast('کیلومتر فعلی و بعدی را وارد کنید');return}
+ const a=services(), old=editServiceId?a.find(s=>s.id===editServiceId):null;
+ const s={id:editServiceId||Date.now(),customerId:selectedCustomerId,date:sdate.value,km1:skm1.value,km2:skm2.value,oil:soil.value.trim(),amount:Number(norm(samount.value).replace(/[^\d]/g,'')||0),notes:snotes.value.trim(),desc:chosenServiceNames.join('، ')||'سرویس خودرو'};
+ if(editServiceId){a[a.findIndex(x=>x.id===editServiceId)]=s}else a.push(s);saveS(a);toast(editServiceId?'سرویس ویرایش شد':'سرویس ثبت شد');editServiceId=null;go('services');
+}
+function editService(id){
+ const s=services().find(x=>x.id===id);if(!s)return;
+ editServiceId=id;selectedCustomerId=s.customerId;chosenServiceNames=s.desc?s.desc.split('، ').filter(x=>serviceOptions.includes(x)):[];
+ fillServiceForm();sdate.value=s.date;skm1.value=s.km1||'';skm2.value=s.km2||'';soil.value=s.oil||'';samount.value=s.amount||'';snotes.value=s.notes||'';chosenServices.textContent=s.desc||'سرویسی انتخاب نشده';go('newService');
+}
+function deleteService(id){if(!confirm('این سرویس حذف شود؟'))return;saveS(services().filter(x=>x.id!==id));toast('سرویس حذف شد');renderServices();updateHome()}
+resetCustomerForm();updateHome();
+</script>
+
+<div id="backupPanel" style="position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:9999;padding:22px;box-sizing:border-box">
+  <div style="background:#fff;border-radius:20px;max-width:430px;margin:40px auto;padding:22px;text-align:right">
+    <h2 style="margin-top:0">پشتیبان اطلاعات</h2>
+    <p style="line-height:1.9;color:#666">
+      اطلاعات مشتری‌ها، خودروها، پلاک‌ها و سوابق سرویس‌ها در این دستگاه ذخیره می‌شوند.
+      برای جلوگیری از از دست رفتن اطلاعات، از کل اطلاعات برنامه فایل پشتیبان بگیرید. این کار بدون اینترنت انجام می‌شود.
+    </p>
+    <div id="backupCounts" style="background:#eef8fd;border-radius:12px;padding:10px;text-align:center;font-weight:800;margin-bottom:10px">مشتری‌ها: ۰ | سرویس‌ها: ۰</div>
+    <div id="backupStatus" style="color:#159447;text-align:center;font-size:14px;margin-bottom:10px"></div>
+    <button class="primary" onclick="backupData()">ذخیره فایل پشتیبان</button>
+    <label class="secondary" style="display:block;text-align:center;margin-top:10px;cursor:pointer">
+      بازیابی فایل پشتیبان
+      <input type="file" id="restoreFile" accept=".json,application/json" onchange="restoreData(event)" style="display:none">
+    </label>
+    <button class="secondary" onclick="closeBackup()" style="margin-top:10px">بستن</button>
+  </div>
+</div>
+
+<script id="persistence-fix">
+(function(){
+  // IMPORTANT: the live app uses these v2 keys. Older backup code used different
+  // keys and could therefore export an empty dataset. This version keeps v2 primary
+  // and can migrate the older keys when v2 is empty.
+  const CUSTOMER_KEY = 'sedaghat_customers_v2';
+  const SERVICE_KEY = 'sedaghat_services_v2';
+  const LEGACY_CUSTOMER_KEYS = ['sedaghat_customers'];
+  const LEGACY_SERVICE_KEYS = ['sedaghat_services'];
+  const DB_NAME = 'SedaghatWorkshopDB';
+  const DB_VERSION = 2;
+  const STORE = 'data';
+
+  function safeParse(v, fallback){
+    try { const x=JSON.parse(v); return x; } catch(e){ return fallback; }
+  }
+  function readLocal(key){
+    const x=safeParse(localStorage.getItem(key)||'[]',[]);
+    return x;
+  }
+  function writeLocal(key,value){ localStorage.setItem(key,JSON.stringify(value)); }
+  function hasArrayData(key){ const x=readLocal(key); return Array.isArray(x)&&x.length>0; }
+
+  // If an older build used the legacy keys, copy them forward only when the v2
+  // store is empty. Existing v2 data is never overwritten by migration.
+  function migrateLegacy(){
+    if(!hasArrayData(CUSTOMER_KEY)){
+      for(const k of LEGACY_CUSTOMER_KEYS){ if(hasArrayData(k)){ writeLocal(CUSTOMER_KEY,readLocal(k)); break; } }
+    }
+    if(!hasArrayData(SERVICE_KEY)){
+      for(const k of LEGACY_SERVICE_KEYS){ if(hasArrayData(k)){ writeLocal(SERVICE_KEY,readLocal(k)); break; } }
+    }
+  }
+
+  function openDB(){
+    return new Promise((resolve,reject)=>{
+      if(!window.indexedDB) return resolve(null);
+      const req=indexedDB.open(DB_NAME,DB_VERSION);
+      req.onupgradeneeded=()=>{
+        const db=req.result;
+        if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+  }
+
+  async function idbPut(key,value){
+    const db=await openDB(); if(!db)return;
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction(STORE,'readwrite');
+      tx.objectStore(STORE).put(value,key);
+      tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error);
+    });
+  }
+
+  async function idbGet(key){
+    const db=await openDB(); if(!db)return undefined;
+    return await new Promise((resolve,reject)=>{
+      const tx=db.transaction(STORE,'readonly');
+      const req=tx.objectStore(STORE).get(key);
+      req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error);
+    });
+  }
+
+  async function savePersistent(){
+    try{
+      await idbPut(CUSTOMER_KEY,readLocal(CUSTOMER_KEY));
+      await idbPut(SERVICE_KEY,readLocal(SERVICE_KEY));
+    }catch(e){ console.warn('Persistent backup failed',e); }
+  }
+
+  async function restorePersistent(){
+    try{
+      migrateLegacy();
+      const c=await idbGet(CUSTOMER_KEY);
+      const s=await idbGet(SERVICE_KEY);
+      // Never replace existing local data with an empty IndexedDB result.
+      if(!hasArrayData(CUSTOMER_KEY) && Array.isArray(c) && c.length) writeLocal(CUSTOMER_KEY,c);
+      if(!hasArrayData(SERVICE_KEY) && Array.isArray(s) && s.length) writeLocal(SERVICE_KEY,s);
+      migrateLegacy();
+    }catch(e){ console.warn('Persistent restore failed',e); }
+  }
+
+  // Every normal app save continues to use localStorage, while a second copy is
+  // maintained in IndexedDB. This does not change the app's existing data model.
+  const originalSet = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key,value){
+    originalSet(key,value);
+    if(key===CUSTOMER_KEY || key===SERVICE_KEY) setTimeout(savePersistent,0);
+  };
+
+  function allSedaghatLocalStorage(){
+    const out={};
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k && (k.indexOf('sedaghat_')===0 || k.indexOf('Sedaghat')===0)) out[k]=safeParse(localStorage.getItem(k),localStorage.getItem(k));
+    }
+    // Explicitly guarantee the two live datasets are present.
+    out[CUSTOMER_KEY]=readLocal(CUSTOMER_KEY);
+    out[SERVICE_KEY]=readLocal(SERVICE_KEY);
+    return out;
+  }
+
+  async function collectIndexedDB(){
+    const result={};
+    try{
+      result[CUSTOMER_KEY]=await idbGet(CUSTOMER_KEY);
+      result[SERVICE_KEY]=await idbGet(SERVICE_KEY);
+    }catch(e){}
+    return result;
+  }
+
+  window.openBackup=function(){
+    document.getElementById('backupPanel').style.display='block';
+    updateBackupCounts();
+  };
+  window.closeBackup=function(){ document.getElementById('backupPanel').style.display='none'; };
+
+  function updateBackupCounts(){
+    const c=readLocal(CUSTOMER_KEY), s=readLocal(SERVICE_KEY);
+    const el=document.getElementById('backupCounts');
+    if(el) el.textContent='مشتری‌ها: '+(Array.isArray(c)?c.length:0)+'  |  سرویس‌ها: '+(Array.isArray(s)?s.length:0);
+  }
+
+  window.backupData=async function(){
+    migrateLegacy();
+    await savePersistent();
+    const localData=allSedaghatLocalStorage();
+    const indexedData=await collectIndexedDB();
+    const data={
+      app:'تعمیرگاه فوق تخصصی صداقت',
+      format:'SEDAGHAT_BACKUP',
+      version:2,
+      createdAt:new Date().toISOString(),
+      counts:{customers:Array.isArray(localData[CUSTOMER_KEY])?localData[CUSTOMER_KEY].length:0,services:Array.isArray(localData[SERVICE_KEY])?localData[SERVICE_KEY].length:0},
+      customers:localData[CUSTOMER_KEY],
+      services:localData[SERVICE_KEY],
+      localStorage:localData,
+      indexedDB:indexedData
+    };
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    const d=new Date();
+    const stamp=d.toISOString().slice(0,19).replace(/[:T]/g,'-');
+    a.download='پشتیبان-تعمیرگاه-صداقت-'+stamp+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    const el=document.getElementById('backupStatus');
+    if(el) el.textContent='پشتیبان با موفقیت ساخته شد. تعداد مشتری و سرویس: '+data.counts.customers+' / '+data.counts.services;
+  };
+
+  window.restoreData=function(event){
+    const file=event.target.files && event.target.files[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=async function(){
+      try{
+        const data=JSON.parse(reader.result);
+        const customersData=Array.isArray(data.customers)?data.customers:(data.localStorage&&Array.isArray(data.localStorage[CUSTOMER_KEY])?data.localStorage[CUSTOMER_KEY]:null);
+        const servicesData=Array.isArray(data.services)?data.services:(data.localStorage&&Array.isArray(data.localStorage[SERVICE_KEY])?data.localStorage[SERVICE_KEY]:null);
+        if(!customersData || !servicesData) throw new Error('invalid');
+        const oldC=readLocal(CUSTOMER_KEY), oldS=readLocal(SERVICE_KEY);
+        if(!confirm('بازیابی اطلاعات انجام شود؟ اطلاعات فعلی برنامه با اطلاعات داخل فایل پشتیبان جایگزین می‌شود.')) return;
+        // Restore all app-specific localStorage keys first.
+        if(data.localStorage && typeof data.localStorage==='object'){
+          Object.keys(data.localStorage).forEach(k=>{
+            if(k.indexOf('sedaghat_')===0 || k.indexOf('Sedaghat')===0) writeLocal(k,data.localStorage[k]);
+          });
+        }
+        writeLocal(CUSTOMER_KEY,customersData);
+        writeLocal(SERVICE_KEY,servicesData);
+        // Restore the second persistent copy as well.
+        await idbPut(CUSTOMER_KEY,customersData);
+        await idbPut(SERVICE_KEY,servicesData);
+        alert('بازیابی با موفقیت انجام شد. مشتری‌ها: '+customersData.length+' | سرویس‌ها: '+servicesData.length);
+        location.reload();
+      }catch(e){
+        alert('فایل پشتیبان معتبر نیست یا قابل بازیابی نیست.');
+      }finally{ event.target.value=''; }
+    };
+    reader.readAsText(file);
+  };
+
+  // Startup: migrate/recover first, then refresh the existing UI so counts do not
+  // briefly show zero while the persistent copy is being restored.
+  restorePersistent().then(()=>{
+    try{ if(typeof updateHome==='function') updateHome(); if(typeof renderCustomers==='function') renderCustomers(); if(typeof renderServices==='function') renderServices(); }catch(e){}
+    updateBackupCounts();
+  });
+})();
+</script>
+
+<script id="android-back-fix">
+(function(){
+  // The app uses go(id), not showPage(id). Keep Android/browser Back inside app pages.
+  const originalGo = window.go;
+  if(typeof originalGo !== 'function') return;
+  let handlingPop = false;
+  let initialized = false;
+
+  function currentPage(){
+    const visible = Array.from(document.querySelectorAll('.page')).find(x=>!x.classList.contains('hidden'));
+    return visible ? visible.id : 'home';
+  }
+
+  function safeReplace(id){
+    history.replaceState({appPage:id}, '', '#'+encodeURIComponent(id));
+  }
+
+  window.go = function(id){
+    const before = currentPage();
+    originalGo(id);
+    if(handlingPop || before === id) return;
+    history.pushState({appPage:id}, '', '#'+encodeURIComponent(id));
+  };
+
+  const initial = currentPage();
+  safeReplace(initial);
+  initialized = true;
+
+  window.addEventListener('popstate', function(e){
+    const target = e.state && e.state.appPage;
+    if(target && document.getElementById(target)){
+      handlingPop = true;
+      originalGo(target);
+      handlingPop = false;
+      return;
+    }
+    // Keep one in-app history entry so Android Back cannot unexpectedly leave the app.
+    if(initialized){
+      handlingPop = true;
+      originalGo('home');
+      handlingPop = false;
+      safeReplace('home');
+    }
+  });
+
+  window.addEventListener('hashchange', function(){
+    const id = decodeURIComponent(location.hash.replace(/^#/,''));
+    if(id && document.getElementById(id) && currentPage() !== id){
+      handlingPop = true;
+      originalGo(id);
+      handlingPop = false;
+    }
+  });
+})();
+</script>
+
+
+<script id="pwa-registration">
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(function(err){ console.warn('PWA service worker registration failed', err); });
+  });
+}
+</script>
+
+</body></html>
